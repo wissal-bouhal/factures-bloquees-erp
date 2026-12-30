@@ -1,0 +1,7 @@
+pandas
+duckdb
+matplotlib
+scikit-learn
+openpyxl
+jinja2
+notebook

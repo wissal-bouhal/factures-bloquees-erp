@@ -1,0 +1,12 @@
+# Données trop lourdes
+data/
+
+# Documents personnels
+*.docx
+
+# Fichiers temporaires et réglages
+.vscode/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+~$*
