@@ -67,7 +67,7 @@ Le fichier d'origine est trop volumineux pour être publié ici.
 - Le motif du blocage n'est pas enregistré : les causes sont déduites de l'ordre des étapes.
 - Seules les lignes payées, avec une seule facture et un seul paiement, sont étudiées : 17 % des lignes facturées sont écartées.
 - Une personne peut débloquer plusieurs lignes en même temps : le nombre de déblocages manuels ne mesure pas le temps de travail.
-- Le modèle de prédiction est modeste et produit beaucoup de fausses alertes.
+- Le modèle de prédiction aide à choisir les factures à vérifier en premier, mais il ne décide pas seul.
 
 ## Auteure
 
