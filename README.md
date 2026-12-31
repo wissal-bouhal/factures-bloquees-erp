@@ -4,13 +4,15 @@
 
 Avant de payer une facture, une entreprise vérifie qu'elle correspond à la commande et à la marchandise reçue. Si quelque chose manque, le paiement est bloqué et quelqu'un doit souvent intervenir. Ce projet suit 11 698 factures d'un groupe industriel, étape par étape, pour comprendre où se trouve ce travail manuel et comment le réduire.
 
+**Que veut dire « facture » ici ?** Les données suivent chaque ligne de commande, sans numéro de facture. Une « facture » désigne donc une ligne de commande facturée. En regroupant les lignes d'un même fournisseur enregistrées au même moment, on obtient environ 9 500 factures, avec les mêmes résultats : 22 % bloquées et 70 % débloquées à la main.
+
 ![Tableau de bord Power BI](tableau_de_bord.png)
 
 ## Résultats principaux
 
 - **22 % des factures sont bloquées** (2 588 sur 11 698), et **70 % des déblocages sont faits à la main**.
 - **La cause la plus claire** : la facture est enregistrée avant l'arrivée de la marchandise (46 % des blocages).
-- **Un blocage court ne retarde pas le paiement** : 71 jours, comme les autres factures. Au-delà de 60 jours de blocage, le délai passe à 106 jours.
+- **Un blocage court ne va pas avec un paiement plus tardif** : 71 jours, comme les autres factures. Au-delà de 60 jours de blocage, le délai passe à 106 jours.
 - **L'automatisation fonctionne déjà en partie** : quand la marchandise n'est pas encore reçue, la part des déblocages manuels passe de 73 % (janvier à mai 2018) à 26 % (à partir de juin).
 - **45 % des blocages n'ont pas de cause visible** dans les données, et 94 % d'entre eux sont débloqués à la main.
 
@@ -27,7 +29,7 @@ Avant de payer une facture, une entreprise vérifie qu'elle correspond à la com
 2. **Nettoyer** : retirer les étapes en double et les dates hors période.
 3. **Mesurer** : calculer avec SQL la durée entre l'émission, l'enregistrement et le paiement.
 4. **Expliquer** : classer les blocages par cause et regarder qui les débloque.
-5. **Prédire** : estimer le risque de blocage avec une forêt aléatoire. Le score AUC est de 0,72 : contrôler les 20 % de factures les plus risquées permet de trouver 48 % des blocages.
+5. **Prédire** : estimer le risque de blocage avec une forêt aléatoire, pour les factures dont la marchandise est déjà reçue. Le score AUC est de 0,72 : contrôler les 20 % de factures les plus risquées permet de trouver 48 % des blocages.
 6. **Présenter** : construire un tableau de bord Power BI.
 
 ## Données
@@ -63,6 +65,8 @@ Le fichier d'origine est trop volumineux pour être publié ici.
 - Une seule entreprise, une seule catégorie d'achats, en 2018 : les résultats ne décrivent pas les entreprises françaises d'aujourd'hui.
 - La date d'échéance n'est pas disponible : l'étude mesure un délai, pas un retard.
 - Le motif du blocage n'est pas enregistré : les causes sont déduites de l'ordre des étapes.
+- Seules les lignes payées, avec une seule facture et un seul paiement, sont étudiées : 17 % des lignes facturées sont écartées.
+- Une personne peut débloquer plusieurs lignes en même temps : le nombre de déblocages manuels ne mesure pas le temps de travail.
 - Le modèle de prédiction est modeste et produit beaucoup de fausses alertes.
 
 ## Auteure
